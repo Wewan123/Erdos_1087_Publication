@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bigO}{O}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bis}{\mathcal B}
+\title{An improved upper bound for isosceles triples in planar point sets}
+\author{Wesley Wan\thanks{Draft attribution for author review. See the disclosure at the end of the manuscript.}}
+\date{December 9, 2026\\\small Research draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P\subset\R^2$ be a set of $n$ distinct points. We prove that the number of triples with a distinguished apex and an unordered pair of distinct equidistant endpoints is $O(n^{17/8}(\log(2n))^{1/8})$. The argument uses the cyclic order of the full pinned circles, polynomial partitioning, restricted bisector energy in the partition cells, and a count of consecutive arcs supported on rich lines and circles. As a consequence, the number of four-element subsets of $P$ with two equal distances is $O(n^{25/8}(\log(2n))^{1/8})$, improving the exponent approximately $3.136$ obtained from the earlier isosceles-triangle bound. This gives a partial result on Erd\H{o}s Problem 1087. We also give a sharper bound for intermediate pinned-shell sizes and explain a little-$o$ refinement that follows from the recent weak pinned-distance theorem. The conjectured exponent $3$ for four-point sets remains open.
+\end{abstract}
+
+\section{Introduction}
+For a finite set $P\subset\R^2$, define
+\[
+ I(P)=\sum_{a\in P}\#\bigl\{\{p,q\}\subset P\setminus\{a\}:p\ne q,\ \abs{p-a}=\abs{q-a}\bigr\}.
+\]
+We count the apex explicitly and the two endpoints without order. This convention counts an equilateral triangle three times and includes equally spaced collinear triples. The latter contribute at most $\binom n2$, since two endpoints determine at most one midpoint. Thus these conventions change classical upper bounds for isosceles triangles only by a constant factor and an $O(n^2)$ term.
+
+Pach and Tardos \cite{PT} obtained a general upper bound with exponent approximately $2.136$; subsequent entropy estimates of Katz and Tardos \cite{KT}, as discussed in the survey of Pach and Sharir \cite{PS}, lead to the familiar exponent $2.135862\ldots$ at the level of a limiting power. We improve this power by combining short consecutive arcs with the restricted bisector energy theorem of Lund and Petridis \cite{LP}. Rather than bounding the total bisector energy of the original set, we partition the arcs and apply the energy theorem to pairs in individual cells. The complement, where pairs belong to rich lines or circles in a cell, is controlled by counting intersections of the carriers of consecutive arcs. This permits arbitrary planar sets, without an assumption on their collinear or concyclic subsets.
+
+\begin{theorem}\label{thm:main}
+For every $n$-point set $P\subset\R^2$,
+\[
+ I(P)\ll n^{17/8}(\log(2n))^{1/8}.
+\]
+All implicit constants in the principal bounds are absolute.
+\end{theorem}
+
+Write $f(n)$ for the maximum, over $n$-point planar sets, of the number of four-element subsets on which two of the six pairwise distances are equal. The problem of estimating $f(n)$, in particular whether $f(n)\le n^{3+o(1)}$, is recorded as Erd\H{o}s Problem 1087 \cite{Erdos,EP}.
+\begin{corollary}\label{cor:four}
+\[
+ f(n)\ll n^{25/8}(\log(2n))^{1/8}.
+\]
+\end{corollary}
+
+For a line $\ell$, let $w(\ell)$ be the number of unordered pairs of distinct sites with perpendicular bisector $\ell$, and let $k(\ell)=\abs{P\cap\ell}$. In particular, $I(P)=\sum_\ell w(\ell)k(\ell)$, the sum extending over the finitely many perpendicular bisectors determined by $P$. For positive $W,K$, let $M(W,K)$ count the lines with $W\le w(\ell)<2W$ and $K\le k(\ell)<2K$.
+\begin{corollary}\label{cor:bin}
+\[
+ M(W,K)\ll\frac{n^{17/8}(\log(2n))^{1/8}}{WK}.
+\]
+In particular, when $W\asymp n^{1/2}$ and $K\asymp n^{1/6}$, one has $M(W,K)\ll n^{35/24}(\log(2n))^{1/8}$, with constants also depending on the fixed comparability constants.
+\end{corollary}
+
+\section{Preliminaries}\label{sec:inputs}
+All circles are ordinary Euclidean circles of positive radius. Throughout, $L=\log(2n)$ and $n\ge2$; bounded values of $n$ can be absorbed into the constants. We use the following established estimates.
+
+\paragraph{Rich lines and circles.}
+The Szemer\'edi--Trotter theorem \cite{ST} bounds incidences between $m$ points and $b$ distinct lines by $O(m^{2/3}b^{2/3}+m+b)$. The point--circle incidence theorem of Janzer, Janzer, Methuku and Tardos \cite[Corollary 1.12]{JJMT} bounds incidences between $m$ points and $b$ distinct circles by
+\[
+ O(m^{2/3}b^{2/3}+m^{6/11}b^{9/11}+m+b).
+\]
+Consequently, for $t$ greater than a sufficiently large absolute constant, the number of lines or circles (or their union as a family) each containing at least $t$ of the $m$ points is
+\begin{equation}\label{eq:rich}
+ \ll \frac{m^2}{t^3}+\frac{m^3}{t^{11/2}}+\frac{m}{t}.
+\end{equation}
+For lines alone the middle term can be omitted, and the resulting bound extends to all $t\ge2$ by the pair count for bounded $t$. To derive \eqref{eq:rich}, absorb the linear term in $b$ into the lower bound $tb$ and compare the remaining terms separately. The exponents $3$ and $11/2$ arise by solving the inequalities involving $b^{2/3}$ and $b^{9/11}$, respectively.
+
+\paragraph{Restricted bisector energy.}
+For a set $Q$ of $m$ points, a pair is called $T$-good if it is not contained in any line or circle containing more than $T$ points of $Q$. Let $u(\ell)$ count unordered distinct $T$-good pairs in $Q$ with bisector $\ell$. The one-sided estimate of Lund and Petridis \cite[Theorem 17 in the arXiv version]{LP} implies
+\begin{equation}\label{eq:local-energy}
+ \sum_\ell u(\ell)^2\ll Tm^2+m^{5/2}\log^{1/2}(2m).
+\end{equation}
+Indeed, their theorem counts equality of bisectors between a good ordered pair and any ordered pair; restricting the second pair to be good and forgetting the orientations can only decrease the count. Replacing $T$ by its integer part or ceiling has no effect on the estimate for $T\ge2$. The cases $m\le1$ contribute zero energy.
+
+\paragraph{Partitioning and crossings.}
+For each integer $D\ge1$, planar polynomial partitioning \cite{GK,KMS} produces a nonzero polynomial of degree at most $D$ such that each connected component of the complement of its zero set contains $O(n/D^2)$ sites. One can take the partition parameter of order $D^2$ with a suitably small constant to ensure the degree bound. Points on the zero set need not be assigned to any cell. We also use the crossing lemma for multigraphs \cite{Szekely}: a loopless graph drawn with $n$ vertices, maximum edge multiplicity at most $R$, and at most $X$ crossings has
+\begin{equation}\label{eq:crossing}
+ O\bigl(Rn+(Rn^2 X)^{1/3}\bigr)
+\end{equation}
+edges. This includes the case with too few edges to apply the cubic lower bound.
+
+\section{Pinned shells and arc selection}\label{sec:selection}
+Let $S$ be a dyadic integer, and let $\Gamma$ be the set of all circles centered at a site of $P$ and containing between $S$ and $2S-1$ sites of $P$. Set
+\[
+ C=\abs{\Gamma},\qquad F=\sum_{\gamma\in\Gamma}\abs{P\cap\gamma}.
+\]
+Every circle has a unique center and radius. Thus there are no duplicate circles. We have $SC\le F<2SC$ when $C>0$, and $F\le n(n-1)$, since each ordered pair of distinct sites defines just one pinned circle. The contribution $I_S$ of these shells to $I(P)$ satisfies $I_S\le SF$. Empty classes are harmless. In this section and the next two, assume
+\begin{equation}\label{eq:scale}
+ n^{1/8}\le S\le n^{2/7}.
+\end{equation}
+
+We first record a crude bound that also handles large shells. Applying \eqref{eq:rich} with $t=S$ gives, for $S$ larger than a fixed constant,
+\begin{equation}\label{eq:tail}
+ C\ll n^2/S^3+n^3/S^{11/2}+n/S,
+ \qquad SF\ll n^2/S+n^3/S^{7/2}+nS.
+\end{equation}
+
+On each circle in $\Gamma$, take the cyclic order of \emph{all} its sites in $P$. Keep the consecutive arcs with central angular gap strictly less than $\pi$. For $S\ge3$, the omission of gaps of size at least $\pi$ loses at most one arc per circle. In particular, for large $n$ in \eqref{eq:scale}, the omitted mass is $O(F/S)$. Let $r(e)$ denote the number of these short arc occurrences supported by an unordered chord $e=\{p,q\}$. If $\ell_e$ is the perpendicular bisector of $e$, then
+\begin{equation}\label{eq:repeat}
+ r(e)\le k(\ell_e),
+\end{equation}
+since each center on $\ell_e$ defines at most one circle through $p,q$, and that circle has at most one short cyclic arc with these endpoints. The use of short arcs avoids counting two arcs for a diametric or two-site configuration.
+
+For a real threshold $R\ge2$, call an occurrence light if $r(e)<R$. The light arcs give a drawn multigraph on $P$ with no loops and maximum edge multiplicity at most $R$. The interiors of its edges avoid $P$, since the shell orders are full. The interiors of arcs of a common circle are disjoint, and two distinct circles intersect at most twice. A drawing in general position with $O(C^2)$ crossings can be obtained by local perturbations: at a meeting away from $P$, each pair of incident circle arcs needs at most a constant number of crossings; at a site of $P$, the incident edge ends can be separated in a small disc without interior crossings. Tangencies are covered by the same local construction. The bound \eqref{eq:crossing} gives
+\begin{equation}\label{eq:light}
+ \#\{\text{light arc occurrences}\}\ll Rn+(Rn^2C^2)^{1/3}.
+\end{equation}
+
+Next, any one circle centered on $\ell$ supports at most two short adjacent arcs with bisector $\ell$. In fact, each such arc contains a point of the circle on $\ell$ in its interior: the endpoints are exchanged by reflection in $\ell$, and the shorter circular arc crosses $\ell$. These interiors are disjoint. There are at most $n/S$ circles of the class at any given center. The number of lines with $k(\ell)\ge\sqrt n$ is $O(\sqrt n)$ by the line-richness estimate. Their total incidence count with $P$ is $O(n)$ by Szemer\'edi--Trotter. Thus the short arcs on these lines number $O(n^2/S)$.
+
+For $2\le R\le\sqrt n$, we shall also need
+\begin{equation}\label{eq:richness-budget}
+ \sum_{\ell:R\le k(\ell)<\sqrt n}k(\ell)^2\ll n^2/R.
+\end{equation}
+Indeed, in a dyadic range of richness $[K,2K)$ the contribution is $O(n^2/K+nK)$. Summing geometrically between $R$ and $\sqrt n$ gives $O(n^2/R+n^{3/2})$, which is $O(n^2/R)$.
+
+If $F\le A n^2/S$ for a large absolute constant $A$, we already have $SF\ll n^2$. Otherwise set
+\begin{equation}\label{eq:R}
+ R=\left\lfloor c\frac{FS^2}{n^2}\right\rfloor
+ \asymp cFS^2/n^2
+\end{equation}
+for a sufficiently small fixed $c>0$. In the range \eqref{eq:scale}, this is at least two for sufficiently large $n$. When $S\le n^{1/4}$, $F\le n^2$ gives $R\le\sqrt n$. For $S>n^{1/4}$, \eqref{eq:tail} gives $FS^2/n^2\ll 1+n/S^{5/2}+S^2/n\ll n^{3/8}$, so the same conclusion holds for large $n$. Substitution in \eqref{eq:light} bounds the light arcs by $O(cFS^2/n+c^{1/3}F)$, since $C\le F/S$. Here $S^2/n=o(1)$. Choose $c$ small, $A$ large, and finally $n$ large. The total loss from large gaps, light arcs and bisectors of richness at least $\sqrt n$ is then at most $F/10$. All surviving arcs are short, and their axes satisfy $R\le k(\ell)<\sqrt n$ by \eqref{eq:repeat}.
+
+\section{Localization and the good-pair estimate}\label{sec:local}
+Choose a partition polynomial $H$ of degree at most $D=\lfloor c_0 S\rfloor$ with a small absolute $c_0>0$. Write $\Omega_i$ for the connected open cells of $\R^2\setminus Z(H)$ and $P_i=P\cap\Omega_i$, with $m_i=\abs{P_i}\ll n/D^2$ and $\sum_i m_i\le n$. Any circle not contained in $Z(H)$ meets it in at most $2D$ points by B\'ezout. Each such intersection meets at most two original cyclic arcs, including the case of an endpoint on the zero set. A circle contained in $Z(H)$ contributes an irreducible quadratic factor of $H$, so at most $D/2$ distinct circles of the class are contained in it. We discard all arcs meeting $Z(H)$, including all arcs of those exceptional circles. At most $O(DC+DS)$ arc occurrences are lost. Since $DC\le c_0F$ and $DS=O(S^2)=o(F)$ under $F>A n^2/S$ and \eqref{eq:scale}, we can make this loss at most $F/10$. Each remaining arc, including both its endpoints, lies entirely in a single open cell. We do not change any original shell, pin, cyclic order or recurrence threshold.
+
+Fix $T\ge2$, to be chosen later. In cell $i$, call a line or circle a carrier if it contains more than $T$ sites of $P_i$. A chord in that cell is good if neither type of carrier contains both its endpoints. Let $u_i(\ell)$ count all unordered good pairs in $P_i$ with bisector $\ell$. The energy inequality \eqref{eq:local-energy} gives
+\[
+ \sum_\ell u_i(\ell)^2\ll Tm_i^2+m_i^{5/2}L^{1/2}.
+\]
+If $u_i(\ell)>0$, the line $\ell$ separates the two sites of some pair in $P_i$ and hence meets the connected open cell $\Omega_i$. In particular it is not a component of $Z(H)$. Its restriction of $H$ is a nonzero univariate polynomial of degree at most $D$, so $\ell\setminus Z(H)$ has at most $D+1$ connected components. Each component lies in a single cell. Thus each bisector occurs in at most $D+1$ of the local energies. Cauchy--Schwarz, followed by summation over cells, yields
+\begin{align}
+ E&=\sum_\ell\left(\sum_i u_i(\ell)\right)^2
+ \le (D+1)\sum_i\sum_\ell u_i(\ell)^2 \notag\\
+ &\ll Tn^2/D+n^{5/2}L^{1/2}/D^2.\label{eq:global-energy}
+\end{align}
+We used $\sum_i m_i^2\ll n^2/D^2$ and $\sum_i m_i^{5/2}\ll n^{5/2}/D^3$, each following from the maximum cell size and $\sum_i m_i\le n$.
+
+Let $G$ count the remaining good arc occurrences. Every such chord has at most $k(\ell_e)$ occurrences and is in precisely one cell. It follows from \eqref{eq:richness-budget}, \eqref{eq:global-energy}, and $D\asymp S$ that
+\begin{align*}
+ G&\le\sum_{\ell:R\le k(\ell)<\sqrt n} k(\ell)\sum_i u_i(\ell)\\
+ &\ll n^2\sqrt{T/(SR)}+n^{9/4}L^{1/4}/(S\sqrt R).
+\end{align*}
+If $G\ge F/10$, insert \eqref{eq:R} and multiply by $\sqrt F$ to obtain
+\[
+ F^{3/2}\ll n^3 T^{1/2}S^{-3/2}+n^{13/4}S^{-2}L^{1/4}.
+\]
+Taking the power $2/3$ and multiplying by $S$ gives
+\begin{equation}\label{eq:good}
+ SF\ll n^2T^{1/3}+n^{13/6}S^{-1/3}L^{1/6}.
+\end{equation}
+
+\section{The supported-pair alternative}\label{sec:corners}
+Suppose instead that $G<F/10$. At least $7F/10$ of the original $F$ cyclic arc positions are then occupied by surviving arcs whose chord is supported on a carrier. If $B$ is the number of these positions, at least $2B-F\gg F$ of the original cyclic vertex positions are incident to two supported arcs. To see this, every missing arc can spoil at most two vertex positions. For large $n$, all circles in \eqref{eq:scale} have at least three sites, so such a vertex position has distinct consecutive sites $p,q,r$ in the original order. Both arcs lie in the same cell, since their shared endpoint $q$ lies in the complement of $Z(H)$.
+
+For a carrier $g$ in a cell, put $s_g=\abs{P_i\cap g}$ and define $A_i=\sum_g s_g$, summing over that cell's carriers. The set of carriers is finite for $T\ge3$. Assign one witnessing carrier to each supported arc. If the two carriers $g,h$ at a vertex position are distinct, then there are at most two choices for the shared site $q\in g\cap h$, and at most $s_gs_h$ choices for the ordered neighbors $p,r$. Three distinct sites on a positive-radius circle cannot be collinear and determine the circle, including its center, uniquely. Thus a fixed ordered triple and fixed ordered carrier pair accounts for at most one cyclic vertex occurrence. If the two carriers coincide, that carrier cannot be a line; it must be the shell circle itself. All such positions in cell $i$ number at most $A_i$, since a given carrier circle occurs as at most one shell and supplies at most its local site count. Summing over all cells proves
+\begin{equation}\label{eq:corner}
+ F\ll\sum_i A_i^2.
+\end{equation}
+Here $A_i=0$ or $A_i\ge1$, so the same-carrier contribution is included in the square. The argument permits rich carriers of arbitrary occupancy, including below the square root of the cell size.
+
+For sufficiently large $T$, the combined rich-line and rich-circle bound \eqref{eq:rich}, summed over dyadic occupancies above $T$, gives
+\[
+ A_i\ll m_i^2/T^2+m_i^3/T^{9/2}+m_i L.
+\]
+This follows by multiplying the number of carriers in each dyadic class by twice its lower occupancy. Squaring, using $(a+b+c)^2\le3(a^2+b^2+c^2)$, and using the maximum cell size gives from \eqref{eq:corner}
+\begin{align*}
+ F&\ll n^4/(S^6T^4)+n^6/(S^{10}T^9)+n^2L^2/S^2,\\
+ SF&\ll n^4/(S^5T^4)+n^6/(S^9T^9)+n^2L^2/S.
+\end{align*}
+For example, $\sum_i m_i^4\le (\max_i m_i)^3\sum_i m_i\ll n^4/S^6$, and the corresponding powers for $m_i^6$ and $m_i^2$ give the other two terms.
+
+\section{Optimizing the shell estimates}\label{sec:sum}
+\begin{proposition}\label{prop:shell}
+For $n^{1/8}\le S\le n^{2/7}$, the full-shell class satisfies
+\begin{equation}\label{eq:shell}
+ SF\ll n^2+n^{13/6}S^{-1/3}L^{1/6}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose
+\[
+ T=\left\lceil\max\{n^{6/13}S^{-15/13},\ n^{3/7}S^{-27/28}\}\right\rceil.
+\]
+This is polynomially large in $n$ throughout the specified range: for example the second expression is at least $n^{15/98}$. The two thresholds come from balancing $n^2T^{1/3}$ with $n^4/(S^5T^4)$ and with $n^6/(S^9T^9)$, respectively. Consequently each of the two latter terms is at most $n^2T^{1/3}$. Moreover $n^2L^2/S\ll n^2$. Combining the two alternatives with the preliminary case $F\le A n^2/S$ gives
+\begin{equation}\label{eq:envelope}
+ SF\ll n^2+n^{28/13}S^{-5/13}+n^{15/7}S^{-9/28}
+        +n^{13/6}S^{-1/3}L^{1/6}.
+\end{equation}
+To compare the two carrier terms with $n^{13/6}S^{-1/3}$, write $S=n^\lambda$. Their respective exponent differences are
+\[
+ -\frac1{78}-\frac{2\lambda}{39},\qquad
+ -\frac1{42}+\frac{\lambda}{84}.
+\]
+Both are negative for $1/8\le\lambda\le2/7$, proving \eqref{eq:shell}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $S_0=n^{1/8}L^{1/8}$. The bound $SF\le n^2S$ for dyadic $S<S_0$ has geometric sum $O(n^2 S_0)$. For $S_0\le S\le n^{2/7}$, Proposition~\ref{prop:shell} applies. Its decreasing term sums to $O(n^{13/6}S_0^{-1/3}L^{1/6})$, and the constant term sums to $O(n^2L)$. The equality
+\[
+ n^{13/6}S_0^{-1/3}L^{1/6}=n^{17/8}L^{1/8}=n^2S_0
+\]
+shows that both parts are of the desired order. For sufficiently large $n$, $S_0$ lies below $n^{2/7}$. Finally, sum \eqref{eq:tail} over dyadic $S>n^{2/7}$ up to $n$. The decreasing terms have total $O(n^2)$, since $n^3(n^{2/7})^{-7/2}=n^2$; the increasing term $nS$ has geometric sum $O(n^2)$. The class $S=1$ contributes no triples and may be included in the trivial sum. This completes the proof.
+\end{proof}
+
+\section{Consequences for repeated distances}\label{sec:four}
+\begin{proof}[Proof of Corollary~\ref{cor:four}]
+Consider two distinct equal-length segments among the six segments determined by a four-element set. If they share a vertex, that vertex is the apex of an isosceles triple contained in the set. Every marked triple extends to at most $n-3$ four-element sets. If the segments are disjoint, the number of such four-element sets is at most the number of ordered pairs of equal positive-length segments. The distance-energy estimate in the proof of Guth and Katz \cite[Proposition 2.2]{GK} bounds the latter by $O(n^3L)$. Hence
+\[
+ f(n)\ll n\sup_{\abs P=n}I(P)+n^3L\ll n^{25/8}L^{1/8}.
+\]
+The last step uses $n^3L=O(n^{25/8}L^{1/8})$. No disjointness between these two counting cases is needed for an upper bound.
+\end{proof}
+
+For clarity, the same reduction gives the converse implication at the conjectural exponent. Every marked isosceles triple has $n-3$ extensions, and a fixed four-element set contains at most $4\cdot3=12$ marked triples. For $n\ge4$, $(n-3)I(P)\le12 f(n)$. Thus, using the established distance-energy bound, the conjectured upper bound $f(n)\le n^{3+o(1)}$ is equivalent to $I(P)\le n^{2+o(1)}$ uniformly in $P$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:bin}]
+Every pair with bisector $\ell$ contributes one marked isosceles triple for each site of $P\cap\ell$. The two endpoints are not on their own perpendicular bisector. Therefore $M(W,K)WK\le I(P)$. Divide Theorem~\ref{thm:main} by $WK$. At the specified critical scale the exponent is $17/8-1/2-1/6=35/24$.
+\end{proof}
+
+\section{A refinement using weak pinned distances}\label{sec:weak}
+The main theorem above does not rely on any recent qualitative pinned-distance result. The following refinement isolates the additional input from the OpenAI preprint \cite{WeakPinned}. Its statement asserts that for each fixed $s>0$, the maximum fraction of ordered pairs of distinct sites $(a,p)$ whose distance from $a$ has at least $n^s$ representatives tends to zero, uniformly over all $n$-point planar sets. This section derives a consequence of that theorem; it does not attempt to reprove or formally verify the external result.
+
+\begin{proposition}[Consequence of the weak pinned-distance theorem]\label{prop:little}
+Using the uniform qualitative conclusion just stated, one obtains
+\[
+ I(P)=o(n^{17/8}L^{1/8}),\qquad f(n)=o(n^{25/8}L^{1/8}),
+\]
+and the right side of Corollary~\ref{cor:bin} can likewise be replaced by little-$o$, uniformly in the bins.
+\end{proposition}
+\begin{proof}
+Let $\rho_n$ be the supremum of the fraction of ordered distinct pairs belonging to shells of size at least $n^{1/16}$, over all $n$-point planar sets, and let $u_n=\max\{\rho_n,n^{-1/16}\}$. The external theorem gives $u_n\to0$. For large $n$, set
+\[
+ S_*=n^{1/8}L^{1/8}u_n^{-3/4}.
+\]
+This is at least $n^{1/8}$ and at most $n^{11/64}L^{1/8}<n^{2/7}$ for sufficiently large $n$. Classes with $S<n^{1/16}$ contribute $O(n^{2+1/16})$ by the trivial bound. For $n^{1/16}\le S<S_*$, we have $F\le \rho_n n^2$, giving a dyadic sum $O(\rho_n n^2 S_*)$. For $S_*\le S\le n^{2/7}$, use Proposition~\ref{prop:shell}, whose sum is $O(n^2L+n^{13/6}S_*^{-1/3}L^{1/6})$. The remaining large-shell sum is $O(n^2)$ by \eqref{eq:tail}. Now
+\begin{align*}
+ \rho_n n^2 S_*&\le n^{17/8}L^{1/8}u_n^{1/4},\\
+ n^{13/6}S_*^{-1/3}L^{1/6}&=n^{17/8}L^{1/8}u_n^{1/4}.
+\end{align*}
+The other terms are smaller, since $u_n\ge n^{-1/16}$. Thus $I(P)\ll n^{17/8}L^{1/8}u_n^{1/4}$, proving the first conclusion. The distance-energy contribution $O(n^3L)$ is itself $o(n^{25/8}L^{1/8})$, and the same counting and bin arguments give the remaining conclusions.
+\end{proof}
+This qualitative improvement does not imply any additional fixed-power saving, or even removal of the factor $L^{1/8}$ without a rate for $\rho_n$.
+
+\section{A quantitative direction for further improvement}\label{sec:future}
+The term $m^{5/2}$ in the restricted energy input is the active obstruction at the shell scale $S=n^{1/8+o(1)}$. In each cell, let $v_i(\ell)$ count only the distinct good chords actually occurring among the surviving short arcs. Suppose a stronger estimate were proved, uniformly in the relevant shell classes and partition cells, of the form
+\begin{equation}\label{eq:target}
+ \sum_\ell v_i(\ell)^2\ll_\eps Tm_i^2+n^\eps m_i^{5/2-\zeta}
+ \quad (0<\zeta\le1/2),
+\end{equation}
+for every fixed $\eps>0$. Here $n$ denotes the original ambient cardinality. We stress that \eqref{eq:target} with $\zeta>0$ is not established in this paper.
+
+The calculation in Section~\ref{sec:local} would replace the last term of \eqref{eq:envelope} by
+\[
+ n^{13/6-\zeta/3+o(1)}S^{-1/3+2\zeta/3}.
+\]
+Indeed, summing the power term over cells and multiplying by the at most $D+1$ cells per axis gives $n^{5/2-\zeta+\eps}S^{-2+2\zeta}$. Applying \eqref{eq:richness-budget} and the repeat threshold then gives the displayed term, with arbitrarily small exponent loss. With $S=n^b$ as the cutoff, the carrier terms in \eqref{eq:envelope} are bounded by $n^{2+b}$ when $b\ge1/9$ and $b\ge4/37$, respectively. The new energy term meets that bound when $b\ge(1/2-\zeta)/(4-2\zeta)$. The same elementary selection and partition arguments work for any fixed lower cutoff $S\ge n^b$, $b>0$, in this range. Thus a sufficient hypothetical excess exponent would be
+\[
+ b=\max\left\{\frac19,\frac{1/2-\zeta}{4-2\zeta}\right\}
+\]
+up to arbitrarily small losses. In particular, $\zeta>1/23$ would give a critical-bin exponent strictly below $1.45$, since that bin has exponent $4/3+b$. This calculation provides a specific target for a further unrestricted power improvement.
+
+\section*{Research provenance and disclosure}
+This work was developed through an ongoing research project on Erd\H{o}s Problem \#1087, with supporting mathematical arguments, computational experiments, and verification records maintained in a private research repository.
+
+The author directed the research, formulated research objectives, evaluated intermediate results, guided the selection and refinement of mathematical approaches, and coordinated the verification and documentation of the resulting arguments. Generative AI tools, including autonomous research and coding agents and ChatGPT, were used substantially to assist with mathematical exploration, proof development, computational verification, and manuscript preparation.
+
+The accompanying research archive includes the manuscript and an exact-arithmetic check of supporting exponent identities. Computational tests and formal verification of supporting identities complement the written mathematical arguments but do not constitute formal verification of the complete proof. Independent human correctness review and mathematical priority verification remain pending.
+
+\begin{thebibliography}{99}
+\bibitem{Erdos} T. F. Bloom, \emph{Erd\H{o}s Problems}, Problem 1087, \url{https://www.erdosproblems.com/1087}.
+\bibitem{EP} P. Erd\H{o}s and G. Purdy, Some extremal problems in geometry, \emph{J. Combin. Theory Ser. A} \textbf{10} (1971), 246--252.
+\bibitem{GK} L. Guth and N. H. Katz, On the Erd\H{o}s distinct distances problem in the plane, \emph{Ann. of Math.} \textbf{181} (2015), 155--190. \href{https://arxiv.org/abs/1011.4105}{arXiv:1011.4105}.
+\bibitem{JJMT} B. Janzer, O. Janzer, A. Methuku and G. Tardos, Tight bounds for intersection-reverse sequences, edge-ordered graphs and applications, preprint (2024), \href{https://arxiv.org/abs/2411.07188}{arXiv:2411.07188}, Corollary 1.12 in version 1.
+\bibitem{KMS} H. Kaplan, J. Matou\v{s}ek and M. Sharir, Simple proofs of classical theorems in discrete geometry via the Guth--Katz polynomial partitioning technique, \emph{Discrete Comput. Geom.} \textbf{48} (2012), 499--517. \href{https://arxiv.org/abs/1102.5391}{arXiv:1102.5391}.
+\bibitem{KT} N. H. Katz and G. Tardos, A new entropy inequality for the Erd\H{o}s distance problem, in \emph{Towards a Theory of Geometric Graphs}, Contemp. Math. \textbf{342} (2004). \url{https://www.renyi.hu/~tardos/katz.pdf}.
+\bibitem{LP} B. Lund and G. Petridis, Bisectors and pinned distances, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 995--1012. \href{https://arxiv.org/abs/1810.00765}{arXiv:1810.00765}, Theorem 17 in version 1.
+\bibitem{WeakPinned} OpenAI, The weak pinned planar distance theorem, preprint, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/The-weak-pinned-planar-distance-theorem-September-23-2026}{OpenAI mathematics release}.
+\bibitem{PS} J. Pach and M. Sharir, Combinatorial geometry and its algorithmic applications: incidence theorems and their applications, survey, \url{https://cims.nyu.edu/~pach/publications/incsurv.pdf}, discussion of isosceles triangles (\S9.3 in the cited survey version).
+\bibitem{PT} J. Pach and G. Tardos, Isosceles triangles determined by a planar point set, \emph{Graphs Combin.} \textbf{18} (2002), 769--779. \url{https://www.renyi.hu/~pach/publications/iso0209.pdf}.
+\bibitem{ST} E. Szemer\'edi and W. T. Trotter, Jr., Extremal problems in discrete geometry, \emph{Combinatorica} \textbf{3} (1983), 381--392.
+\bibitem{Szekely} L. A. Sz\'ekely, Crossing numbers and hard Erd\H{o}s problems in discrete geometry, \emph{Combin. Probab. Comput.} \textbf{6} (1997), 353--358. \url{https://www.cs.umd.edu/users/gasarch/TOPICS/erdos_dist/szekely.pdf}.
+\end{thebibliography}
+\end{document}
