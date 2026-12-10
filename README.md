@@ -17,7 +17,7 @@ For an arbitrary set of n distinct planar points, the manuscript presents an upp
 ## Files
 
 - `main.tex`: current December 10 self-contained LaTeX manuscript with bibliography and AI-assistance disclosure.
-- `main.pdf`: earlier compiled draft, pending replacement. It does not reflect the December 10 corrections. Compile the current `main.tex` for the latest manuscript.
+- `main.pdf`: pending upload of the December 10 compiled manuscript. The outdated PDF has been removed. Compile the current `main.tex` for the latest manuscript.
 - `check_exponents.py`: exact rational arithmetic checks for supporting exponent calculations.
 
 The accompanying manuscript contains the geometric proofs. The arithmetic checks do not verify those proofs or establish originality.
