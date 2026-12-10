@@ -2,7 +2,11 @@
 
 Research manuscript by Wesley Wan concerning Erdős Problem #1087.
 
-**Zenodo record (December 9 manuscript):** [10.5281/zenodo.25028118](https://doi.org/10.5281/zenodo.25028118).
+**Zenodo records:**
+
+- **Current version (December 10, 2026):** [10.5281/zenodo.25069036](https://doi.org/10.5281/zenodo.25069036).
+- **Previous version (December 9, 2026; AI referee-reviewed):** [10.5281/zenodo.25028118](https://doi.org/10.5281/zenodo.25028118).
+- **Cite all versions (concept DOI):** [10.5281/zenodo.25028117](https://doi.org/10.5281/zenodo.25028117).
 
 ## Current manuscript
 
@@ -17,7 +21,7 @@ For an arbitrary set of n distinct planar points, the manuscript presents an upp
 ## Files
 
 - `main.tex`: current December 10 self-contained LaTeX manuscript with bibliography and AI-assistance disclosure.
-- `main.pdf`: pending upload of the December 10 compiled manuscript. The outdated PDF has been removed. Compile the current `main.tex` for the latest manuscript.
+- [`main.pdf`](main.pdf): compiled PDF of the revised December 10 manuscript.
 - `check_exponents.py`: exact rational arithmetic checks for supporting exponent calculations.
 
 The accompanying manuscript contains the geometric proofs. The arithmetic checks do not verify those proofs or establish originality.
