@@ -18,8 +18,8 @@
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\bis}{\mathcal B}
 \title{An improved upper bound for isosceles triples in planar point sets}
-\author{Wesley Wan\thanks{Draft attribution for author review. See the disclosure at the end of the manuscript.}}
-\date{December 9, 2026\\\small Research draft for independent verification}
+\author{Wesley Wan}
+\date{December 9, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -226,7 +226,7 @@ Every pair with bisector $\ell$ contributes one marked isosceles triple for each
 \end{proof}
 
 \section{A refinement using weak pinned distances}\label{sec:weak}
-The main theorem above does not rely on any recent qualitative pinned-distance result. The following refinement isolates the additional input from the OpenAI preprint \cite{WeakPinned}. Its statement asserts that for each fixed $s>0$, the maximum fraction of ordered pairs of distinct sites $(a,p)$ whose distance from $a$ has at least $n^s$ representatives tends to zero, uniformly over all $n$-point planar sets. This section derives a consequence of that theorem; it does not attempt to reprove or formally verify the external result.
+The main theorem above does not rely on any recent qualitative pinned-distance result. The following refinement isolates the additional input from the OpenAI preprint \cite[Theorem 1.1]{WeakPinned}. Its statement asserts that for each fixed $s>0$, the maximum fraction of ordered pairs of distinct sites $(a,p)$ whose distance from $a$ has at least $n^s$ representatives tends to zero, uniformly over all $n$-point planar sets. This section derives a consequence of that theorem; it does not attempt to reprove or formally verify the external result.
 
 \begin{proposition}[Consequence of the weak pinned-distance theorem]\label{prop:little}
 Using the uniform qualitative conclusion just stated, one obtains
@@ -267,12 +267,10 @@ Indeed, summing the power term over cells and multiplying by the at most $D+1$ c
 \]
 up to arbitrarily small losses. In particular, $\zeta>1/23$ would give a critical-bin exponent strictly below $1.45$, since that bin has exponent $4/3+b$. This calculation provides a specific target for a further unrestricted power improvement.
 
-\section*{Research provenance and disclosure}
-This work was developed through an ongoing research project on Erd\H{o}s Problem \#1087, with supporting mathematical arguments, computational experiments, and verification records maintained in a private research repository.
+\section*{Acknowledgments and AI Disclosure}
+OpenAI Codex contributed substantially to the development of mathematical arguments, exploration of proof strategies, computational experiments, and verification of supporting identities. ChatGPT assisted in formulating research prompts, reviewing mathematical arguments, investigating relevant literature, and preparing the manuscript.
 
-The author directed the research, formulated research objectives, evaluated intermediate results, guided the selection and refinement of mathematical approaches, and coordinated the verification and documentation of the resulting arguments. Generative AI tools, including autonomous research and coding agents and ChatGPT, were used substantially to assist with mathematical exploration, proof development, computational verification, and manuscript preparation.
-
-The accompanying research archive includes the manuscript and an exact-arithmetic check of supporting exponent identities. Computational tests and formal verification of supporting identities complement the written mathematical arguments but do not constitute formal verification of the complete proof. Independent human correctness review and mathematical priority verification remain pending.
+The manuscript and supporting verification materials are available in the accompanying \href{https://github.com/Wewan123/Erdos_1087_Publication}{research repository}. Computational checks and formal verification of supporting identities do not constitute formal verification of the complete mathematical proof. Independent human correctness and mathematical priority review remain pending.
 
 \begin{thebibliography}{99}
 \bibitem{Erdos} T. F. Bloom, \emph{Erd\H{o}s Problems}, Problem 1087, \url{https://www.erdosproblems.com/1087}.
@@ -282,8 +280,8 @@ The accompanying research archive includes the manuscript and an exact-arithmeti
 \bibitem{KMS} H. Kaplan, J. Matou\v{s}ek and M. Sharir, Simple proofs of classical theorems in discrete geometry via the Guth--Katz polynomial partitioning technique, \emph{Discrete Comput. Geom.} \textbf{48} (2012), 499--517. \href{https://arxiv.org/abs/1102.5391}{arXiv:1102.5391}.
 \bibitem{KT} N. H. Katz and G. Tardos, A new entropy inequality for the Erd\H{o}s distance problem, in \emph{Towards a Theory of Geometric Graphs}, Contemp. Math. \textbf{342} (2004). \url{https://www.renyi.hu/~tardos/katz.pdf}.
 \bibitem{LP} B. Lund and G. Petridis, Bisectors and pinned distances, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 995--1012. \href{https://arxiv.org/abs/1810.00765}{arXiv:1810.00765}, Theorem 17 in version 1.
-\bibitem{WeakPinned} OpenAI, The weak pinned planar distance theorem, preprint, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/The-weak-pinned-planar-distance-theorem-September-23-2026}{OpenAI mathematics release}.
-\bibitem{PS} J. Pach and M. Sharir, Combinatorial geometry and its algorithmic applications: incidence theorems and their applications, survey, \url{https://cims.nyu.edu/~pach/publications/incsurv.pdf}, discussion of isosceles triangles (\S9.3 in the cited survey version).
+\bibitem{WeakPinned} OpenAI, \emph{The weak pinned planar distance theorem}, preprint, September 23, 2026, Theorem 1.1. \href{https://github.com/openai/math/tree/main/preprints/The-weak-pinned-planar-distance-theorem-September-23-2026}{OpenAI mathematics release}.
+\bibitem{PS} J. Pach and M. Sharir, \emph{Incidences}, survey, April 6, 2003, \S9.3. \url{https://cims.nyu.edu/~pach/publications/incsurv.pdf}.
 \bibitem{PT} J. Pach and G. Tardos, Isosceles triangles determined by a planar point set, \emph{Graphs Combin.} \textbf{18} (2002), 769--779. \url{https://www.renyi.hu/~pach/publications/iso0209.pdf}.
 \bibitem{ST} E. Szemer\'edi and W. T. Trotter, Jr., Extremal problems in discrete geometry, \emph{Combinatorica} \textbf{3} (1983), 381--392.
 \bibitem{Szekely} L. A. Sz\'ekely, Crossing numbers and hard Erd\H{o}s problems in discrete geometry, \emph{Combin. Probab. Comput.} \textbf{6} (1997), 353--358. \url{https://www.cs.umd.edu/users/gasarch/TOPICS/erdos_dist/szekely.pdf}.
